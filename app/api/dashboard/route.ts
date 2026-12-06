@@ -2,11 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { pool } from "../../../lib/db";
 import { computeDashboardData } from "../../../lib/analytics";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(req: NextRequest) {
+  const month = req.nextUrl.searchParams.get("month");
+  const accountId = req.nextUrl.searchParams.get("accountId");
+
   try {
-    const { searchParams } = new URL(req.url);
-    const month = searchParams.get("month");
-    const accountId = searchParams.get("accountId");
 
     const categoriesRes = await pool.query(`
       SELECT
